@@ -1,6 +1,16 @@
 "use client"
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
+import dynamic from 'next/dynamic'
+
+const LocationMap = dynamic(() => import('./components/LocationMap'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-96 bg-gray-100 rounded-lg flex items-center justify-center">
+      <p className="text-gray-500">Loading map...</p>
+    </div>
+  )
+})
 
 interface Friend {
   id: string
@@ -196,6 +206,11 @@ export default function Home() {
               Add Friend
             </button>
           </div>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">Location Map</h2>
+          <LocationMap myLocation={myLocation} friends={friends} />
         </div>
 
         <div className="bg-white rounded-2xl shadow-lg p-6">
